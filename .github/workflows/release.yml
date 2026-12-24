@@ -1,0 +1,15 @@
+# A tag such as ios-1.0.0 makes an empty release; the game file is uploaded to it afterwards.
+name: release
+on:
+  push:
+    tags: ['ios-*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Test build for iPhone. Install it with AltStore: https://hide-or-hunt.github.io"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
