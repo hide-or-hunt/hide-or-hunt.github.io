@@ -1,15 +1,18 @@
-# A tag such as ios-1.0.0 makes an empty release; the game file is uploaded to it afterwards.
+# Changing .github/ios-release (for example to ios-1.0.1) makes an empty release with that tag; the game file is uploaded to it afterwards.
 name: release
 on:
   push:
-    tags: ['ios-*']
+    branches: [main]
+    paths: ['.github/ios-release']
 permissions:
   contents: write
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - run: gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "Test build for iPhone. Install it with AltStore: https://hide-or-hunt.github.io"
-        env:
+      - uses: actions/checkout@v4
+      - env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+        run: |
+          TAG="$(cat .github/ios-release)"
+          gh release create "$TAG" --title "$TAG" --notes "Test build for iPhone. Install it with AltStore: https://hide-or-hunt.github.io"
