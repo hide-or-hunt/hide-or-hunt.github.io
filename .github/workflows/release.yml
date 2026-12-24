@@ -15,4 +15,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="$(cat .github/ios-release)"
-          gh release create "$TAG" --title "$TAG" --notes "Test build for iPhone. Install it with AltStore: https://hide-or-hunt.github.io"
+          gh release create "$TAG" --title "$TAG" --notes "Test build for iPhone. Install it with SideStore: https://hide-or-hunt.github.io"
